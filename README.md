@@ -1,5 +1,11 @@
 # Robot Learning from Evaluation Feedback
 
+**Cup Stacking submission** — [Reproduce the experiments](docs/cup_stacking.md).
+See [training](training/), [demonstration collection](data_collection/),
+[coverage analysis](analysis/), [rollout](evaluation/) and
+[SD411 stress tests and results](sd411_widened_eval/).
+The original course setup instructions follow.
+
 This repository provides a simulation-based learning framework for robot manipulation, covering three pick-and-place tasks. It includes tools for recording demonstrations in Isaac Lab using a provided state machine or keyboard teleoperation, verifying collected datasets, training imitation-learning policies with LeRobot, and evaluating trained policies using a provided rollout script.
 
 > **Platform:** Linux with an NVIDIA GPU. Simulation runs on the host in the

@@ -18,6 +18,7 @@ Only needs ``lerobot``; IsaacLab is not imported, so this is testable on the hos
 from __future__ import annotations
 
 import shutil
+import time
 from pathlib import Path
 
 TEMP_EPISODE_INDEX = 1_000_000
@@ -72,7 +73,16 @@ class EpisodeBuffers:
             source, target = self._image_dir(temp, key), self._image_dir(index, key)
             shutil.rmtree(target, ignore_errors=True)
             target.parent.mkdir(parents=True, exist_ok=True)
-            source.rename(target)
+            for attempt in range(5):
+                try:
+                    source.rename(target)
+                except PermissionError as exc:
+                    # A Windows scanner can briefly hold a directory after the writer closes its files.
+                    if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 4 or target.exists():
+                        raise
+                    time.sleep(.2 * 2**attempt)
+                else:
+                    break
             buffer[key] = [str(target / Path(p).name) for p in buffer[key]]
         buffer["episode_index"] = index
         dataset.episode_buffer = buffer
