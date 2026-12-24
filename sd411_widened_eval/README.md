@@ -45,3 +45,29 @@ values in make_figs.py. The CSV files contain scores and initial conditions,
 not demonstration frames. SD411 provided the configs, results and analysis.
 The submission adds portable output handling and checks the item IDs, four
 coordinates and both light parameters in the v23 comparisons.
+
+## Key results (v21 vs v23, same training seed, same start poses)
+
+Reproduced by `python tools/fig_v23.py` (writes `lab_results/figs/figs_data_v23.md`).
+
+| Range | Training seeds | v21 | v23 | v23 wins : losses | Exact McNemar p |
+|---|---|---:|---:|---|---|
+| Public ±10 cm (eval seed 2030) | 42/43/66 | 448/450 | 450/450 | 2 : 0 | 0.5 |
+| W1 ±12 cm (3002) | 42/43 | 284/300 | 296/300 | 15 : 3 | 0.0075 |
+| W2 ±15 cm (3002) | 42/43/66 | 393/450 | 420/450 | 37 : 10 | 9.8e-05 |
+| W3 ±20 cm (fresh eval seed 3003) | 42/43/66 | 188/450 | 328/450 | 153 : 13 | 1.7e-31 |
+
+The v23 acceptance test (no loss on public, not worse on W2, significant gain on W3 with a fresh eval seed)
+was fixed before v23 was trained. The 24 keyboard-assisted demonstrations (v22 → v23) raise W3 success
+for the pink cup beyond the public box at high Y from 44/123 to 66/123 (25 : 3, p = 2.7e-05); this subset
+was chosen after the results, but it is the region the demonstrations were recorded for.
+
+## Run index
+
+`RUNS.md` lists every run (model, range, eval seed, success) and is rebuilt by `python tools/run_index.py`
+(standard library only). Runs with the same eval seed and range can be paired episode by episode.
+
+## Credits
+
+Evaluation protocol, widened-range configs, the evaluation runs in this folder and their analysis:
+[Sd96411](https://github.com/Sd96411) (SD411), Group 2. Integration into the course fork: [koIsNice](https://github.com/koIsNice).
